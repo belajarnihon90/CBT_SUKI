@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CBT Tata Bahasa Jepang – Bab 1–18 (100 Soal)</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #121931;
+    --text: #e8ecff;
+    --muted: #9aa4d1;
+    --accent: #6ea8fe;
+    --accent-2: #4dd4ac;
+    --danger: #ff6b6b;
+    --ok: #1dd1a1;
+    --shadow: rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Noto Sans JP', 'Noto Sans', Arial, sans-serif;
+    background: linear-gradient(120deg, #0b1020, #0e1630);
+    color: var(--text);
+  }
+  header {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(10,14,28,.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 12px 20px; }
+  .title { font-size: 20px; font-weight: 700; }
+  .subtitle { color: var(--muted); font-size: 12px; }
+  .toolbar {
+    display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid rgba(255,255,255,.1);
+    background: var(--card);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px var(--shadow);
+    transition: transform .06s ease, background .2s ease, border .2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.2); }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), #6f7dff); }
+  .btn.success { background: linear-gradient(135deg, var(--accent-2), #5ee1c5); }
+  .btn.danger { background: linear-gradient(135deg, #ff7b8a, var(--danger)); }
+  .row { display: grid; grid-template-columns: 280px 1fr; gap: 16px; }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+  .card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 20px 40px var(--shadow);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .nav-grid button {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: #0e1733;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .nav-grid button.answered { background: #13204a; border-color: rgba(110,168,254,.5); }
+  .nav-grid button.current { outline: 2px solid var(--accent); }
+  .nav-grid button.correct { background: rgba(29,209,161,.15); border-color: var(--ok); }
+  .nav-grid button.wrong { background: rgba(255,107,107,.15); border-color: var(--danger); }
+  .timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .question-card { display: none; }
+  .question-card.active { display: block; }
+  .choice { display: flex; gap: 10px; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.08); margin-bottom: 8px; cursor: pointer; }
+  .choice input { margin-top: 3px; }
+  .choice.correct { border-color: var(--ok); background: rgba(29,209,161,.12); }
+  .choice.incorrect { border-color: var(--danger); background: rgba(255,107,107,.12); }
+  .explain { color: var(--muted); font-size: 13px; margin-top: 8px; display: none; }
+  .explain.show { display: block; }
+  .score-badge { padding: 10px 14px; border-radius: 999px; font-weight: 700; }
+  .badge-ok { background: rgba(29,209,161,.2); border: 1px solid var(--ok); }
+  .badge-ng { background: rgba(255,107,107,.2); border: 1px solid var(--danger); }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="title">Tugas Suki Class, 4 Sept 2025</div>
+    <div class="subtitle">Baca Bismillah dulu・ Mode CBT: record aktvitas, nyontek ketauan!! </div>
+    <div class="toolbar">
+      <button class="btn" id="toggleTimer">⏱️ Timer: <span id="timer" class="timer">60:00</span></button>
+      <button class="btn" id="prevBtn">⬅️ Sebelumnya</button>
+      <button class="btn" id="nextBtn">➡️ Berikutnya</button>
+      <button class="btn success" id="submitBtn">✅ Kumpulkan Jawaban</button>
+      
+      <button class="btn danger" id="resetBtn">♻️ Reset</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="row">
+    <aside class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div>Daftar Soal (100)</div>
+        <div id="scoreBadge" class="score-badge"></div>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </aside>
+    <section id="questions"></section>
+  </div>
+</main>
+
+<footer>
+  Copyright © 2025 CBT Bahari Sensei. 
+</footer>
+
+<script>
+const DATA = [
+  {
+    "q": "はじめまして。アリ（　　　）。よろしくお願いします。",
+    "c": [
+      "が好きです",
+      "から来ました",
+      "にいます",
+      "です"
+    ],
+    "a": 3,
+    "e": "自己紹介で名前＋です。"
+  },
+  {
+    "q": "ミャンマー → （　　　　　）。",
+    "c": [
+      "ミャンマーで行きます",
+      "ミャンマーがいます",
+      "ミャンマーじゃないです",
+      "ミャンマーから来ました"
+    ],
+    "a": 3,
+    "e": "出身は『〜から来ました』。"
+  },
+  {
+    "q": "A: お名前は？ B: （　　　）。",
+    "c": [
+      "ケンです",
+      "ケンの名前です",
+      "ケンに住んでいます",
+      "ケンから来ました"
+    ],
+    "a": 0,
+    "e": "名前を言うときは『〜です』。"
+  },
+  {
+    "q": "A: ご出身は？ B: （　　　）。",
+    "c": [
+      "インドネシアです",
+      "インドネシアじゃないです",
+      "インドネシアから来ました",
+      "インドネシアが好きです"
+    ],
+    "a": 2,
+    "e": "出身＝〜から来ました。"
+  },
+  {
+    "q": "A: 先生ですか。B: いいえ、先生（　　　）。",
+    "c": [
+      "です",
+      "がいます",
+      "があります",
+      "じゃないです"
+    ],
+    "a": 3,
+    "e": "否定は『じゃないです』。"
+  },
+  {
+    "q": "A: 田中さんは学生ですか。B: はい、学生（　　　）。",
+    "c": [
+      "です",
+      "が好きです",
+      "じゃないです",
+      "があります"
+    ],
+    "a": 0,
+    "e": "肯定は『です』。"
+  },
+  {
+    "q": "A: 日本人ですか。B: いいえ、（　　　）",
+    "c": [
+      "日本人にいます",
+      "日本人です",
+      "日本人じゃないです",
+      "日本人がいます"
+    ],
+    "a": 2,
+    "e": "否定『じゃないです』。"
+  },
+  {
+    "q": "A: どこに住んでいますか。B: ジャカルタ（　　　）。",
+    "c": [
+      "に住んでいます",
+      "じゃないです",
+      "から来ました",
+      "です"
+    ],
+    "a": 0,
+    "e": "居住地＝『〜に住んでいます』。"
+  },
+  {
+    "q": "A: はじめまして。B: （　　　）。",
+    "c": [
+      "さようなら",
+      "よろしくお願いします",
+      "おやすみなさい",
+      "いただきます"
+    ],
+    "a": 1,
+    "e": "初対面のあいさつは『よろしくお願いします』。"
+  },
+  {
+    "q": "A: お国は？ B: （　　　）。",
+    "c": [
+      "ありがとう",
+      "住んでいます",
+      "学生です",
+      "インドネシアから来ました"
+    ],
+    "a": 3,
+    "e": "出身を答える。"
+  },
+  {
+    "q": "A: 何年生ですか。B: 1年生（　　　）。",
+    "c": [
+      "にいます",
+      "です",
+      "があります",
+      "じゃないです"
+    ],
+    "a": 1,
+    "e": "『です』で肯定。"
+  },
+  {
+    "q": "A: これはペンですか。B: いいえ、ペン（　　　）。",
+    "c": [
+      "が好きです",
+      "です",
+      "じゃないです",
+      "があります"
+    ],
+    "a": 2,
+    "e": "名詞否定。"
+  },
+  {
+    "q": "（　　　）は私のかさです。ここにありますよ。",
+    "c": [
+      "どれ",
+      "それ",
+      "これ",
+      "あれ"
+    ],
+    "a": 2,
+    "e": "話し手の近く→これ。"
+  },
+  {
+    "q": "A: その本はいくらですか。B: （　　　）？",
+    "c": [
+      "あの本ですか",
+      "どの本ですか",
+      "その本ですか",
+      "この本ですか"
+    ],
+    "a": 2,
+    "e": "相手の近く→その。"
+  },
+  {
+    "q": "（　　　）パソコンは田中さんのですか。",
+    "c": [
+      "どの",
+      "この",
+      "あの",
+      "その"
+    ],
+    "a": 0,
+    "e": "選択をたずねる→どの。"
+  },
+  {
+    "q": "田中さん（　　　）かばんは赤いです。",
+    "c": [
+      "を",
+      "の",
+      "が",
+      "に"
+    ],
+    "a": 1,
+    "e": "所有『田中さんのかばん』。"
+  },
+  {
+    "q": "（　　　）先生の部屋は3階です。",
+    "c": [
+      "どの",
+      "この",
+      "その",
+      "あの"
+    ],
+    "a": 3,
+    "e": "遠い対象→あの。"
+  },
+  {
+    "q": "これは日本語（　　　）本です。",
+    "c": [
+      "が",
+      "へ",
+      "の",
+      "を"
+    ],
+    "a": 2,
+    "e": "『日本語の本』の格。"
+  },
+  {
+    "q": "公園にベンチ（　　　）。",
+    "c": [
+      "をあります",
+      "にいます",
+      "があります",
+      "がいます"
+    ],
+    "a": 2,
+    "e": "無生物→あります。"
+  },
+  {
+    "q": "教室に学生（　　　）。",
+    "c": [
+      "があります",
+      "がいます",
+      "をいます",
+      "がありますか"
+    ],
+    "a": 1,
+    "e": "生物→います。"
+  },
+  {
+    "q": "机（　　　）上に辞書があります。",
+    "c": [
+      "の",
+      "を",
+      "へ",
+      "が"
+    ],
+    "a": 0,
+    "e": "位置『机の上に〜』。"
+  },
+  {
+    "q": "庭（　　　）猫がいます。",
+    "c": [
+      "に",
+      "が",
+      "を",
+      "で"
+    ],
+    "a": 0,
+    "e": "存在場所は『に』。"
+  },
+  {
+    "q": "冷蔵庫（　　　）何がありますか。",
+    "c": [
+      "で",
+      "は",
+      "を",
+      "に"
+    ],
+    "a": 3,
+    "e": "場所『に』。"
+  },
+  {
+    "q": "このビル（　　　）銀行があります。",
+    "c": [
+      "を",
+      "が",
+      "に",
+      "で"
+    ],
+    "a": 2,
+    "e": "存在場所→に。"
+  },
+  {
+    "q": "ここに誰（　　　）いますか。",
+    "c": [
+      "に",
+      "が",
+      "を",
+      "で"
+    ],
+    "a": 1,
+    "e": "主語標識『が』。"
+  },
+  {
+    "q": "公園に犬は（　　　）か。",
+    "c": [
+      "あります",
+      "ありません",
+      "います",
+      "いません"
+    ],
+    "a": 2,
+    "e": "生物→います。否定ならいません。"
+  },
+  {
+    "q": "今（　　　）何時ですか。",
+    "c": [
+      "で",
+      "が",
+      "に",
+      "は"
+    ],
+    "a": 3,
+    "e": "話題は『は』。"
+  },
+  {
+    "q": "授業は9時（　　　）始まります。",
+    "c": [
+      "で",
+      "を",
+      "に",
+      "へ"
+    ],
+    "a": 2,
+    "e": "時刻＋に。"
+  },
+  {
+    "q": "私は月曜日（　　　）会社に行きます。",
+    "c": [
+      "を",
+      "へ",
+      "に",
+      "で"
+    ],
+    "a": 2,
+    "e": "曜日＋に。"
+  },
+  {
+    "q": "毎朝6時（　　　）起きます。",
+    "c": [
+      "に",
+      "で",
+      "を",
+      "が"
+    ],
+    "a": 0,
+    "e": "時刻＋に。"
+  },
+  {
+    "q": "日曜日（　　　）何をしますか。",
+    "c": [
+      "を",
+      "に",
+      "が",
+      "は"
+    ],
+    "a": 3,
+    "e": "話題提示『日曜日は〜』。"
+  },
+  {
+    "q": "A: いつ日本へ行きますか。B: 来週（　　　）行きます。",
+    "c": [
+      "に",
+      "を",
+      "で",
+      "へ"
+    ],
+    "a": 0,
+    "e": "『来週に』可。"
+  },
+  {
+    "q": "昼ご飯は12時（　　　）です。",
+    "c": [
+      "ごろ",
+      "ほど",
+      "まで",
+      "だけ"
+    ],
+    "a": 0,
+    "e": "およその時刻『ごろ』。"
+  },
+  {
+    "q": "私は週に3回（　　　）をします。",
+    "c": [
+      "運動が",
+      "運動の",
+      "運動",
+      "運動で"
+    ],
+    "a": 2,
+    "e": "サ変名詞＋を。"
+  },
+  {
+    "q": "私は日本料理（　　　）。",
+    "c": [
+      "を好きです",
+      "に好きです",
+      "が好きです",
+      "は好きです"
+    ],
+    "a": 2,
+    "e": "好きの格は『が』。"
+  },
+  {
+    "q": "田中さんは歌（　　　）。",
+    "c": [
+      "を上手です",
+      "に上手です",
+      "は上手です",
+      "が上手です"
+    ],
+    "a": 3,
+    "e": "能力形容動詞も『が』。"
+  },
+  {
+    "q": "弟は野球（　　　）。",
+    "c": [
+      "をきらいです",
+      "がきらいです",
+      "で嫌いです",
+      "は嫌いです"
+    ],
+    "a": 1,
+    "e": "感情は『が』。"
+  },
+  {
+    "q": "私はコーヒー（　　　）飲みます。",
+    "c": [
+      "が",
+      "を",
+      "は",
+      "に"
+    ],
+    "a": 1,
+    "e": "動作の対象は『を』。"
+  },
+  {
+    "q": "A: どんな音楽が好きですか。B: （　　　）が好きです。",
+    "c": [
+      "歌います",
+      "ポップス",
+      "練習します",
+      "踊ります"
+    ],
+    "a": 1,
+    "e": "名詞で答える。"
+  },
+  {
+    "q": "A: 日本語は上手ですか。B: いいえ、（　　　）。",
+    "c": [
+      "大丈夫です",
+      "上手です",
+      "好きです",
+      "下手です"
+    ],
+    "a": 3,
+    "e": "対義語。"
+  },
+  {
+    "q": "このカレーは（　　　）です。とても水を飲みたい。",
+    "c": [
+      "あまい",
+      "あつい",
+      "からい",
+      "さむい"
+    ],
+    "a": 2,
+    "e": "辛い→からい。"
+  },
+  {
+    "q": "この部屋は広く（　　　）。",
+    "c": [
+      "ありません",
+      "じゃないです",
+      "ないです",
+      "ません"
+    ],
+    "a": 0,
+    "e": "い形容詞の否定は『〜くありません』。"
+  },
+  {
+    "q": "その人は親切（　　　）。",
+    "c": [
+      "でした",
+      "くないです",
+      "ありません",
+      "です"
+    ],
+    "a": 3,
+    "e": "な形容詞＋です。"
+  },
+  {
+    "q": "きのうのテストは（　　　）でした。",
+    "c": [
+      "むずかしかった",
+      "むずかしい",
+      "むずかしくない",
+      "むずかしく"
+    ],
+    "a": 0,
+    "e": "い形容詞過去肯定。"
+  },
+  {
+    "q": "今日は雨で、外はあまり（　　　）ないです。",
+    "c": [
+      "明るくは",
+      "明るく",
+      "明るくも",
+      "明るく"
+    ],
+    "a": 1,
+    "e": "『明るくない』の連用形前半。"
+  },
+  {
+    "q": "このケーキは（　　　）じゃないです。",
+    "c": [
+      "元気",
+      "きれい",
+      "便利",
+      "おいしい"
+    ],
+    "a": 1,
+    "e": "な形容詞否定：きれいじゃないです。"
+  },
+  {
+    "q": "この靴は少し（　　　）です。",
+    "c": [
+      "黒い",
+      "安い",
+      "青い",
+      "高い"
+    ],
+    "a": 3,
+    "e": "値段が高い。"
+  },
+  {
+    "q": "このスマホは（　　　）で便利です。",
+    "c": [
+      "速くて",
+      "安くて",
+      "軽くて",
+      "小さくて"
+    ],
+    "a": 3,
+    "e": "理由並列のて形。"
+  },
+  {
+    "q": "毎朝6時に起き（　　　）。",
+    "c": [
+      "ました",
+      "ます",
+      "ません",
+      "ましょう"
+    ],
+    "a": 1,
+    "e": "現在習慣。"
+  },
+  {
+    "q": "きのうコーヒーを飲み（　　　）。",
+    "c": [
+      "ません",
+      "ました",
+      "ましょう",
+      "ます"
+    ],
+    "a": 1,
+    "e": "過去。"
+  },
+  {
+    "q": "今、宿題をして（　　　）。",
+    "c": [
+      "いきます",
+      "あります",
+      "ください",
+      "います"
+    ],
+    "a": 3,
+    "e": "進行『〜ています』。"
+  },
+  {
+    "q": "窓を開けて（　　　）。",
+    "c": [
+      "います",
+      "きます",
+      "いきます",
+      "ください"
+    ],
+    "a": 3,
+    "e": "依頼『〜てください』。"
+  },
+  {
+    "q": "ここで写真を（　　　）もいいですか。",
+    "c": [
+      "とっ",
+      "とり",
+      "とる",
+      "とって"
+    ],
+    "a": 3,
+    "e": "許可『〜てもいいですか』。"
+  },
+  {
+    "q": "携帯を（　　　）はいけません。",
+    "c": [
+      "使って",
+      "使っては",
+      "使い",
+      "使う"
+    ],
+    "a": 1,
+    "e": "禁止『〜てはいけません』。"
+  },
+  {
+    "q": "もう一度（　　　）ましょう。",
+    "c": [
+      "練習しましょう",
+      "練習し",
+      "練習しま",
+      "練習します"
+    ],
+    "a": 1,
+    "e": "連用形『練習し』＋ましょう。"
+  },
+  {
+    "q": "駅まで（　　　）行きます。",
+    "c": [
+      "歩いて",
+      "歩き",
+      "歩きて",
+      "歩くて"
+    ],
+    "a": 0,
+    "e": "手段『歩いて行きます』。"
+  },
+  {
+    "q": "テレビを（　　　）から、勉強しません。",
+    "c": [
+      "見て",
+      "見る",
+      "見",
+      "見ます"
+    ],
+    "a": 1,
+    "e": "理由『〜から』は普通形。"
+  },
+  {
+    "q": "日本語を（　　　）ことが好きです。",
+    "c": [
+      "話して",
+      "話し",
+      "話します",
+      "話す"
+    ],
+    "a": 3,
+    "e": "辞書形＋こと。"
+  },
+  {
+    "q": "宿題を（　　　）ください。",
+    "c": [
+      "見ては",
+      "見ます",
+      "見",
+      "見て"
+    ],
+    "a": 3,
+    "e": "依頼『〜てください』。"
+  },
+  {
+    "q": "田中さんは今ご飯を（　　　）います。",
+    "c": [
+      "食べる",
+      "食べて",
+      "食べては",
+      "食べ"
+    ],
+    "a": 1,
+    "e": "進行『食べています』。"
+  },
+  {
+    "q": "あした学校（　　　）行きます。",
+    "c": [
+      "を",
+      "で",
+      "が",
+      "へ"
+    ],
+    "a": 3,
+    "e": "方向：へ。"
+  },
+  {
+    "q": "きのう家（　　　）帰りました。",
+    "c": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "a": 2,
+    "e": "到着点：に。"
+  },
+  {
+    "q": "友だちが日本（　　　）来ます。",
+    "c": [
+      "から",
+      "を",
+      "へ",
+      "で"
+    ],
+    "a": 2,
+    "e": "方向：へ。"
+  },
+  {
+    "q": "来週インドネシア（　　　）帰ります。",
+    "c": [
+      "から",
+      "まで",
+      "に",
+      "へ"
+    ],
+    "a": 2,
+    "e": "到着点：に。"
+  },
+  {
+    "q": "昼ご飯を食堂（　　　）食べます。",
+    "c": [
+      "を",
+      "で",
+      "へ",
+      "に"
+    ],
+    "a": 1,
+    "e": "場所で動作。"
+  },
+  {
+    "q": "バス（　　　）学校へ行きます。",
+    "c": [
+      "を",
+      "に",
+      "で",
+      "が"
+    ],
+    "a": 2,
+    "e": "手段『で』。"
+  },
+  {
+    "q": "りんごを（　　　）買いました。",
+    "c": [
+      "三人",
+      "三枚",
+      "三つ",
+      "三冊"
+    ],
+    "a": 2,
+    "e": "小物→つ。"
+  },
+  {
+    "q": "学生は（　　　）います。",
+    "c": [
+      "三台",
+      "三人",
+      "三枚",
+      "三つ"
+    ],
+    "a": 1,
+    "e": "人→人(にん)。"
+  },
+  {
+    "q": "紙を（　　　）ください。",
+    "c": [
+      "一人",
+      "一本",
+      "一冊",
+      "一枚"
+    ],
+    "a": 3,
+    "e": "薄い物→枚。"
+  },
+  {
+    "q": "本を（　　　）読みました。",
+    "c": [
+      "二枚",
+      "二冊",
+      "二台",
+      "二人"
+    ],
+    "a": 1,
+    "e": "本→冊。"
+  },
+  {
+    "q": "水を（　　　）ください。",
+    "c": [
+      "二匹",
+      "二杯",
+      "二羽",
+      "二本"
+    ],
+    "a": 1,
+    "e": "飲み物→杯。"
+  },
+  {
+    "q": "犬が（　　　）います。",
+    "c": [
+      "二台",
+      "二本",
+      "二枚",
+      "二匹"
+    ],
+    "a": 3,
+    "e": "動物(小型)→匹。"
+  },
+  {
+    "q": "9時（　　　）5時まで働きます。",
+    "c": [
+      "で",
+      "へ",
+      "から",
+      "に"
+    ],
+    "a": 2,
+    "e": "開始点『から』。"
+  },
+  {
+    "q": "月曜（　　　）金曜まで学校があります。",
+    "c": [
+      "で",
+      "から",
+      "へ",
+      "に"
+    ],
+    "a": 1,
+    "e": "範囲。"
+  },
+  {
+    "q": "田中さん（　　　）山田さんは友だちです。",
+    "c": [
+      "に",
+      "と",
+      "が",
+      "を"
+    ],
+    "a": 1,
+    "e": "並列『と』。"
+  },
+  {
+    "q": "家（　　　）駅まで歩きます。",
+    "c": [
+      "で",
+      "を",
+      "に",
+      "から"
+    ],
+    "a": 3,
+    "e": "出発点。"
+  },
+  {
+    "q": "日本語（　　　）英語を勉強します。",
+    "c": [
+      "や",
+      "を",
+      "が",
+      "と"
+    ],
+    "a": 0,
+    "e": "例示『や』でもOKだが並列は『と』。ここは例示。"
+  },
+  {
+    "q": "今日は9時（　　　）です。",
+    "c": [
+      "だけ",
+      "ごろ",
+      "から",
+      "まで"
+    ],
+    "a": 1,
+    "e": "およそ→ごろ。"
+  },
+  {
+    "q": "休みの日は何を（　　　）たいですか。",
+    "c": [
+      "し",
+      "する",
+      "して",
+      "します"
+    ],
+    "a": 1,
+    "e": "辞書形＋たい。"
+  },
+  {
+    "q": "日本で寿司を（　　　）たいです。",
+    "c": [
+      "食べ",
+      "食べる",
+      "食べます",
+      "食べて"
+    ],
+    "a": 1,
+    "e": "辞書形＋たい。"
+  },
+  {
+    "q": "公園へ写真を（　　　）行きます。",
+    "c": [
+      "とる",
+      "とって",
+      "とります",
+      "とりに"
+    ],
+    "a": 3,
+    "e": "目的『〜に行きます』。"
+  },
+  {
+    "q": "海で泳ぎ（　　　）です。",
+    "c": [
+      "ます",
+      "たい",
+      "ましょう",
+      "ません"
+    ],
+    "a": 1,
+    "e": "〜たい。"
+  },
+  {
+    "q": "今度いっしょに映画を（　　　）か。",
+    "c": [
+      "見たい",
+      "見ません",
+      "見ましょう",
+      "見ます"
+    ],
+    "a": 2,
+    "e": "勧誘は『〜ましょう』。"
+  },
+  {
+    "q": "日本へ勉強（　　　）行きます。",
+    "c": [
+      "を",
+      "が",
+      "で",
+      "に"
+    ],
+    "a": 3,
+    "e": "目的『〜に』。"
+  },
+  {
+    "q": "朝ごはんを食べ（　　　）、学校へ行きます。",
+    "c": [
+      "そして",
+      "ので",
+      "てから",
+      "から"
+    ],
+    "a": 2,
+    "e": "順接の順序。"
+  },
+  {
+    "q": "勉強しました。（　　　）寝ました。",
+    "c": [
+      "でも",
+      "けど",
+      "それから",
+      "から"
+    ],
+    "a": 2,
+    "e": "時系列の並列。"
+  },
+  {
+    "q": "パンを買って、（　　　）コーヒーを買いました。",
+    "c": [
+      "でも",
+      "それから",
+      "けど",
+      "から"
+    ],
+    "a": 1,
+    "e": "並列追加。"
+  },
+  {
+    "q": "雨です（　　　）、サッカーをします。",
+    "c": [
+      "ので",
+      "それで",
+      "だから",
+      "が"
+    ],
+    "a": 3,
+    "e": "逆接『が』。"
+  },
+  {
+    "q": "図書館に行って（　　　）本を返します。",
+    "c": [
+      "そして",
+      "けど",
+      "から",
+      "ので"
+    ],
+    "a": 2,
+    "e": "順序→てから。"
+  },
+  {
+    "q": "昼ごはんを食べます。（　　　）会議です。",
+    "c": [
+      "から",
+      "そして",
+      "ので",
+      "けど"
+    ],
+    "a": 1,
+    "e": "話題追加。"
+  },
+  {
+    "q": "私は銀行で働い（　　　）。",
+    "c": [
+      "ます",
+      "ています",
+      "ていました",
+      "てます"
+    ],
+    "a": 1,
+    "e": "習慣の継続。"
+  },
+  {
+    "q": "弟は今テレビを見（　　　）。",
+    "c": [
+      "てください",
+      "ません",
+      "ました",
+      "ています"
+    ],
+    "a": 3,
+    "e": "進行。"
+  },
+  {
+    "q": "山田さんは日本に住ん（　　　）。",
+    "c": [
+      "でいますか",
+      "でました",
+      "でいます",
+      "でません"
+    ],
+    "a": 2,
+    "e": "正しくは『住んでいます』。"
+  },
+  {
+    "q": "田中さんは結婚（　　　）か。",
+    "c": [
+      "しています",
+      "しました",
+      "していません",
+      "します"
+    ],
+    "a": 0,
+    "e": "状態の継続。"
+  },
+  {
+    "q": "毎日ジョギング（　　　）います。",
+    "c": [
+      "して",
+      "がして",
+      "をして",
+      "し"
+    ],
+    "a": 0,
+    "e": "連用形＋います。"
+  },
+  {
+    "q": "今、雨が降っ（　　　）。",
+    "c": [
+      "ました",
+      "ています",
+      "ていません",
+      "ませんでした"
+    ],
+    "a": 1,
+    "e": "進行。"
+  },
+  {
+    "q": "ドアを閉め（　　　）。",
+    "c": [
+      "ましょう",
+      "ません",
+      "ます",
+      "てください"
+    ],
+    "a": 3,
+    "e": "依頼。"
+  },
+  {
+    "q": "ここでタバコを吸っ（　　　）いけません。",
+    "c": [
+      "て",
+      "ても",
+      "てから",
+      "ては"
+    ],
+    "a": 3,
+    "e": "禁止。"
+  },
+  {
+    "q": "写真を撮っ（　　　）もいいですか。",
+    "c": [
+      "たら",
+      "ては",
+      "て",
+      "ても"
+    ],
+    "a": 3,
+    "e": "許可。"
+  },
+  {
+    "q": "少し待っ（　　　）。",
+    "c": [
+      "てはいけません",
+      "てもいいです",
+      "ています",
+      "てください"
+    ],
+    "a": 3,
+    "e": "依頼。"
+  }
+];
+let current = 0;
+let answers = JSON.parse(localStorage.getItem("cbt-answers") || "[]");
+let reviewed = JSON.parse(localStorage.getItem("cbt-reviewed") || "false");
+let timeLeft = parseInt(localStorage.getItem("cbt-timer") || (60*60)); // 60 minutes
+let timerOn = true;
+
+function save() {
+  localStorage.setItem("cbt-answers", JSON.stringify(answers));
+  localStorage.setItem("cbt-timer", String(timeLeft));
+  localStorage.setItem("cbt-reviewed", JSON.stringify(reviewed));
+}
+
+function el(tag, attrs={}, children=[]) {
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k === "html") e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const c of children) e.appendChild(c);
+  return e;
+}
+
+function renderNav() {
+  const nav = document.getElementById("navGrid");
+  nav.innerHTML = "";
+  for (let i=0;i<DATA.length;i++) {
+    const btn = el("button", {});
+    btn.textContent = i+1;
+    if (answers[i] != null) btn.classList.add("answered");
+    if (i === current) btn.classList.add("current");
+    if (reviewed) {
+      if (answers[i] === DATA[i].a) btn.classList.add("correct");
+      else btn.classList.add("wrong");
+    }
+    btn.onclick = () => { current = i; render(); };
+    nav.appendChild(btn);
+  }
+}
+
+function renderQuestions() {
+  const container = document.getElementById("questions");
+  container.innerHTML = "";
+  for (let i=0;i<DATA.length;i++) {
+    const item = DATA[i];
+    const card = el("div", {class: "card question-card" + (i===current ? " active": "")});
+    const head = el("div", {html: `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+      <div><b>Soal ${i+1}</b></div>
+      <div style="color:#9aa4d1">Pilih satu jawaban yang benar</div>
+    </div>`});
+    card.appendChild(head);
+    const qtext = el("div", {style: "margin:10px 0 14px; font-size: 18px; line-height:1.6;"});
+    qtext.textContent = item.q;
+    card.appendChild(qtext);
+    // choices
+    for (let idx=0; idx<item.c.length; idx++) {
+      const id = `q${i}_${idx}`;
+      const wrap = el("label", {class: "choice"});
+      const inp = el("input", {type: "radio", name: `q_${i}`, id});
+      const span = el("span", {});
+      span.textContent = item.c[idx];
+      if (answers[i] === idx) inp.checked = true;
+
+      inp.onchange = () => {
+        answers[i] = idx;
+        save();
+        renderNav();
+      };
+
+      wrap.appendChild(inp);
+      wrap.appendChild(span);
+      card.appendChild(wrap);
+    }
+    const expl = el("div", {class: "explain", id: `ex_${i}`});
+    expl.textContent = item.e || "—";
+    card.appendChild(expl);
+
+    container.appendChild(card);
+  }
+}
+
+function renderScore() {
+  let correct = 0;
+  for (let i=0;i<DATA.length;i++) if (answers[i] === DATA[i].a) correct++;
+  const badge = document.getElementById("scoreBadge");
+  if (reviewed) {
+    badge.className = "score-badge " + (correct >= DATA.length*0.6 ? "badge-ok" : "badge-ng");
+    badge.textContent = `${correct}/${DATA.length} benar`;
+  } else { badge.className = "score-badge"; badge.textContent = ""; }
+}
+
+function render() {
+  renderNav();
+  renderQuestions();
+  renderScore();
+  // show current
+  document.querySelectorAll(".question-card").forEach((e,idx)=>{
+    e.classList.toggle("active", idx===current);
+  });
+}
+
+function reviewMode(on) {
+  reviewed = on;
+  save();
+  document.querySelectorAll(".question-card").forEach((card, i) => {
+    const choices = card.querySelectorAll(".choice");
+    choices.forEach((c, idx) => {
+      c.classList.remove("correct","incorrect");
+      if (!reviewed) return;
+      if (idx === DATA[i].a) c.classList.add("correct");
+      else if (answers[i] === idx) c.classList.add("incorrect");
+    });
+    const ex = card.querySelector(`#ex_${i}`);
+    if (ex) ex.classList.toggle("show", reviewed);
+  });
+  renderNav();
+  renderScore();
+}
+
+function submit() {
+  if (answers.filter(a => a != null).length < DATA.length) {
+    if (!confirm("Masih ada soal yang belum dijawab. Tetap kumpulkan?")) return;
+  }
+  reviewMode(true);
+  alert("Jawaban dikumpulkan. Mode tinjau dinyalakan.");
+}
+
+document.getElementById("prevBtn").onclick = () => { current = Math.max(0, current-1); render(); };
+document.getElementById("nextBtn").onclick = () => { current = Math.min(DATA.length-1, current+1); render(); };
+document.getElementById("submitBtn").onclick = submit;
+document.getElementById("resetBtn").onclick = () => {
+  if (!confirm("Hapus progres dan mulai ulang?")) return;
+  answers = [];
+  reviewed = false;
+  timeLeft = 60*60;
+  save();
+  render();
+};
+
+function tick() {
+  if (!timerOn || reviewed) return;
+  if (timeLeft <= 0) { submit(); return; }
+  timeLeft--;
+  const m = Math.floor(timeLeft/60).toString().padStart(2,'0');
+  const s = (timeLeft%60).toString().padStart(2,'0');
+  document.getElementById("timer").textContent = m + ":" + s;
+  save();
+}
+setInterval(tick, 1000);
+
+document.getElementById("toggleTimer").onclick = () => {
+  timerOn = !timerOn;
+  document.getElementById("toggleTimer").classList.toggle("primary", timerOn);
+};
+
+// initial
+render();
+reviewMode(reviewed);
+</script>
+</body>
+</html>
